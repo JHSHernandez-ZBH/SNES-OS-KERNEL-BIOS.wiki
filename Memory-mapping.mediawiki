@@ -2,5 +2,5 @@ The memory is mapped in a custom way.
 
 {| class="wikitable" |+ Memory Mapping
 !            Address start !! Address end !! Type !! Purpose                       !! Comments
-|- |         00FC00        || 00FDFF      || SRAM || User-defined fncall addresses ||
+|- |         00FC00        || 00FDFF      || SRAM || User-defined fncall addresses || Comment
 |} 
