@@ -1,6 +1,14 @@
 The memory is mapped in a custom way.
 
 {| class="wikitable" |+ Memory Mapping
-!    Address start !! Address end !! Type !! Purpose                       !! Comments !!
-|- | 00FC00        || 00FDFF      || SRAM || User-defined fncall addresses ||          ||
+   ! Address start !! Address end !! Type !! Purpose                       !! Comments  !!
+|- | 00FC00        || 00FDFF      || SRAM || User-defined fncall addresses || int 00-7F ||
+|- | 00FE00        || 00FEFF      ||  ROM || System BIOS fncall addresses  || int 80-FF ||
+|- | 00FF00        || 00FFAF      ||  ROM || BIOS init and int code        ||           ||
+|- | 00FFB0        || 00FFFF      ||  ROM || Nintendo-compliant ROM header ||           ||
+|- | 400000        || 40FFFF      || DISK || 128 selected disk sectors     || 512 B/sec ||
+|- | 6FF800        || 6FFFFF      || MMIO || disk/int/WRAM control         ||           ||
+|- | 700000        || 7BFFFF      || SRAM || banked program WRAM           || 256K bank ||
+|- | 7C0000        || 7DFFFF      || DRAM || unbanked WRAM data            ||           ||
+|- | FC0000        || FFFFFF      ||  ROM || BIOS main ROM                 ||           ||
 |} 
